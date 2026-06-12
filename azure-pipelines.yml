@@ -1,0 +1,15 @@
+# PACE26 AI Track - basic CI pipeline (smoke check)
+trigger:
+  branches:
+    include:
+      - develop
+      - main
+pool:
+  vmImage: ubuntu-latest
+steps:
+  - checkout: self
+  - bash: |
+      echo "PACE26 AI Track CI pipeline is configured and running"
+      echo "Repo   : $(Build.Repository.Name)"
+      echo "Branch : $(Build.SourceBranch)"
+    displayName: "CI smoke check"
