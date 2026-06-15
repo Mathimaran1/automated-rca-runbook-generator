@@ -1,0 +1,701 @@
+os\image_processing_yolos.py", line 12, in <module> 
+    from torchvision.io import read_image
+ModuleNotFoundError: No module named 'torchvision'
+2026-06-13 22:04:41.637 Examining the path of transformers.models.zoedepth.image_processing_zoedepth_fast raised:
+Traceback (most recent call last):
+  File "C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\streamlit\watcher\local_sources_watcher.py", line 330, in get_module_paths 
+    potential_paths = extract_paths(module)
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\streamlit\watcher\local_sources_watcher.py", line 317, in <lambda>
+    if hasattr(m, "__path__")
+       ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\transformers\__init__.py", line 854, in _getattr
+    return getattr(importlib.import_module(target, __name__), name)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\importlib\__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked     
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed    
+  File "C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\transformers\models\zoedepth\image_processing_zoedepth.py", line 43, in <module>
+    from torchvision.transforms.v2 import functional as tvF
+ModuleNotFoundError: No module named 'torchvision'
+Loading weights: 100%|███████████████████████| 103/103 [00:00<00:00, 4266.46it/s]
+────────────────────────── Traceback (most recent call last) ───────────────────────────
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\htt
+  px\_transports\default.py:101 in map_httpcore_exceptions                        
+
+                                                                                  
+
+     98 │   if len(HTTPCORE_EXC_MAP) == 0:                                        
+
+     99 │   │   HTTPCORE_EXC_MAP = _load_httpcore_exceptions()                    
+
+    100 │   try:                                                                  
+
+  ❱ 101 │   │   yield                                                             
+
+    102 │   except Exception as exc:                                              
+
+    103 │   │   mapped_exc = None                                                 
+
+    104                                                                           
+
+                                                                                  
+
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\htt
+  px\_transports\default.py:250 in handle_request                                 
+
+                                                                                  
+
+    247 │   │   │   extensions=request.extensions,                                
+
+    248 │   │   )                                                                 
+
+    249 │   │   with map_httpcore_exceptions():                                   
+
+  ❱ 250 │   │   │   resp = self._pool.handle_request(req)                         
+
+    251 │   │                                                                     
+
+    252 │   │   assert isinstance(resp.stream, typing.Iterable)                   
+
+    253                                                                           
+
+                                                                                  
+
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\htt
+  pcore\_sync\connection_pool.py:256 in handle_request                            
+
+                                                                                  
+
+    253 │   │   │   │   closing = self._assign_requests_to_connections()          
+
+    254 │   │   │                                                                 
+
+    255 │   │   │   self._close_connections(closing)                              
+
+  ❱ 256 │   │   │   raise exc from None                                           
+
+    257 │   │                                                                     
+
+    258 │   │   # Return the response. Note that in this case we still have to manage
+    259 │   │   # the point at which the response is closed.                      
+
+                                                                                  
+
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\htt
+  pcore\_sync\connection_pool.py:236 in handle_request                            
+
+                                                                                  
+
+    233 │   │   │   │                                                             
+
+    234 │   │   │   │   try:                                                      
+
+    235 │   │   │   │   │   # Send the request on the assigned connection.        
+
+  ❱ 236 │   │   │   │   │   response = connection.handle_request(                 
+
+    237 │   │   │   │   │   │   pool_request.request                              
+
+    238 │   │   │   │   │   )                                                     
+
+    239 │   │   │   │   except ConnectionNotAvailable:                            
+
+                                                                                  
+
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\htt
+  pcore\_sync\connection.py:101 in handle_request                                 
+
+                                                                                  
+
+     98 │   │   │   │   │   │   )                                                 
+
+     99 │   │   except BaseException as exc:                                      
+
+    100 │   │   │   self._connect_failed = True                                   
+
+  ❱ 101 │   │   │   raise exc                                                     
+
+    102 │   │                                                                     
+
+    103 │   │   return self._connection.handle_request(request)                   
+
+    104                                                                           
+
+                                                                                  
+
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\htt
+  pcore\_sync\connection.py:78 in handle_request                                  
+
+                                                                                  
+
+     75 │   │   try:                                                              
+
+     76 │   │   │   with self._request_lock:                                      
+
+     77 │   │   │   │   if self._connection is None:                              
+
+  ❱  78 │   │   │   │   │   stream = self._connect(request)                       
+
+     79 │   │   │   │   │                                                         
+
+     80 │   │   │   │   │   ssl_object = stream.get_extra_info("ssl_object")      
+
+     81 │   │   │   │   │   http2_negotiated = (                                  
+
+                                                                                  
+
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\htt
+  pcore\_sync\connection.py:124 in _connect                                       
+
+                                                                                  
+
+    121 │   │   │   │   │   │   "socket_options": self._socket_options,           
+
+    122 │   │   │   │   │   }                                                     
+
+    123 │   │   │   │   │   with Trace("connect_tcp", logger, request, kwargs) as trac
+  ❱ 124 │   │   │   │   │   │   stream = self._network_backend.connect_tcp(**kwargs)
+    125 │   │   │   │   │   │   trace.return_value = stream                       
+
+    126 │   │   │   │   else:                                                     
+
+    127 │   │   │   │   │   kwargs = {                                            
+
+                                                                                  
+
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\htt
+  pcore\_backends\sync.py:207 in connect_tcp                                      
+
+                                                                                  
+
+    204 │   │   │   OSError: ConnectError,                                        
+
+    205 │   │   }                                                                 
+
+    206 │   │                                                                     
+
+  ❱ 207 │   │   with map_exceptions(exc_map):                                     
+
+    208 │   │   │   sock = socket.create_connection(                              
+
+    209 │   │   │   │   address,                                                  
+
+    210 │   │   │   │   timeout,                                                  
+
+                                                                                  
+
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:158
+  in __exit__                                                                     
+
+                                                                                  
+
+    155 │   │   │   │   # tell if we get the same exception back                  
+
+    156 │   │   │   │   value = typ()                                             
+
+    157 │   │   │   try:                                                          
+
+  ❱ 158 │   │   │   │   self.gen.throw(value)                                     
+
+    159 │   │   │   except StopIteration as exc:                                  
+
+    160 │   │   │   │   # Suppress StopIteration *unless* it's the same exception that
+    161 │   │   │   │   # was passed to throw().  This prevents a StopIteration   
+
+                                                                                  
+
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\htt
+  pcore\_exceptions.py:14 in map_exceptions                                       
+
+                                                                                  
+
+    11 │   except Exception as exc:  # noqa: PIE786                               
+
+    12 │   │   for from_exc, to_exc in map.items():                               
+
+    13 │   │   │   if isinstance(exc, from_exc):                                  
+
+  ❱ 14 │   │   │   │   raise to_exc(exc) from exc                                 
+
+    15 │   │   raise  # pragma: nocover                                           
+
+    16                                                                            
+
+    17                                                                            
+
+────────────────────────────────────────────────────────────────────────────────────────
+ConnectError: [Errno 11001] getaddrinfo failed
+
+The above exception was the direct cause of the following exception:
+
+────────────────────────── Traceback (most recent call last) ───────────────────────────
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\qdr
+  ant_client\http\api_client.py:134 in send_inner                                 
+
+                                                                                  
+
+    131 │                                                                         
+
+    132 │   def send_inner(self, request: Request) -> Response:                   
+
+    133 │   │   try:                                                              
+
+  ❱ 134 │   │   │   response = self._client.send(request)                         
+
+    135 │   │   except Exception as e:                                            
+
+    136 │   │   │   raise ResponseHandlingException(e)                            
+
+    137 │   │   return response                                                   
+
+                                                                                  
+
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\htt
+  px\_client.py:914 in send                                                       
+
+                                                                                  
+
+     911 │   │                                                                    
+
+     912 │   │   auth = self._build_request_auth(request, auth)                   
+
+     913 │   │                                                                    
+
+  ❱  914 │   │   response = self._send_handling_auth(                             
+
+     915 │   │   │   request,                                                     
+
+     916 │   │   │   auth=auth,                                                   
+
+     917 │   │   │   follow_redirects=follow_redirects,                           
+
+                                                                                  
+
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\htt
+  px\_client.py:942 in _send_handling_auth                                        
+
+                                                                                  
+
+     939 │   │   │   request = next(auth_flow)                                    
+
+     940 │   │   │                                                                
+
+     941 │   │   │   while True:                                                  
+
+  ❱  942 │   │   │   │   response = self._send_handling_redirects(                
+
+     943 │   │   │   │   │   request,                                             
+
+     944 │   │   │   │   │   follow_redirects=follow_redirects,                   
+
+     945 │   │   │   │   │   history=history,                                     
+
+                                                                                  
+
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\htt
+  px\_client.py:979 in _send_handling_redirects                                   
+
+                                                                                  
+
+     976 │   │   │   for hook in self._event_hooks["request"]:                    
+
+     977 │   │   │   │   hook(request)                                            
+
+     978 │   │   │                                                                
+
+  ❱  979 │   │   │   response = self._send_single_request(request)                
+
+     980 │   │   │   try:                                                         
+
+     981 │   │   │   │   for hook in self._event_hooks["response"]:               
+
+     982 │   │   │   │   │   hook(response)                                       
+
+                                                                                  
+
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\htt
+  px\_client.py:1014 in _send_single_request                                      
+
+                                                                                  
+
+    1011 │   │   │   )                                                            
+
+    1012 │   │                                                                    
+
+    1013 │   │   with request_context(request=request):                           
+
+  ❱ 1014 │   │   │   response = transport.handle_request(request)                 
+
+    1015 │   │                                                                    
+
+    1016 │   │   assert isinstance(response.stream, SyncByteStream)               
+
+    1017                                                                          
+
+                                                                                  
+
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\htt
+  px\_transports\default.py:249 in handle_request                                 
+
+                                                                                  
+
+    246 │   │   │   content=request.stream,                                       
+
+    247 │   │   │   extensions=request.extensions,                                
+
+    248 │   │   )                                                                 
+
+  ❱ 249 │   │   with map_httpcore_exceptions():                                   
+
+    250 │   │   │   resp = self._pool.handle_request(req)                         
+
+    251 │   │                                                                     
+
+    252 │   │   assert isinstance(resp.stream, typing.Iterable)                   
+
+                                                                                  
+
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\contextlib.py:158
+  in __exit__                                                                     
+
+                                                                                  
+
+    155 │   │   │   │   # tell if we get the same exception back                  
+
+    156 │   │   │   │   value = typ()                                             
+
+    157 │   │   │   try:                                                          
+
+  ❱ 158 │   │   │   │   self.gen.throw(value)                                     
+
+    159 │   │   │   except StopIteration as exc:                                  
+
+    160 │   │   │   │   # Suppress StopIteration *unless* it's the same exception that
+    161 │   │   │   │   # was passed to throw().  This prevents a StopIteration   
+
+                                                                                  
+
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\htt
+  px\_transports\default.py:118 in map_httpcore_exceptions                        
+
+                                                                                  
+
+    115 │   │   │   raise                                                         
+
+    116 │   │                                                                     
+
+    117 │   │   message = str(exc)                                                
+
+  ❱ 118 │   │   raise mapped_exc(message) from exc                                
+
+    119                                                                           
+
+    120                                                                           
+
+    121 class ResponseStream(SyncByteStream):                                     
+
+────────────────────────────────────────────────────────────────────────────────────────
+ConnectError: [Errno 11001] getaddrinfo failed
+
+During handling of the above exception, another exception occurred:
+
+────────────────────────── Traceback (most recent call last) ───────────────────────────
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\str
+  eamlit\runtime\scriptrunner\exec_code.py:129 in exec_func_with_error_handling   
+
+                                                                                  
+
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\str
+  eamlit\runtime\scriptrunner\script_runner.py:789 in code_to_exec                
+
+                                                                                  
+
+  c:\Users\SrimathiMaran\Desktop\embedding\app.py:3 in <module>                   
+
+                                                                                  
+
+      1 import streamlit as st                                                    
+
+      2 import uuid                                                               
+
+  ❱   3 from raw import save_data, render_sidebar_uploader                        
+
+      4 from processor import chunk_data                                          
+
+      5                                                                           
+
+      6 st.title("Log Analyzer Bot 🤖")                                           
+
+                                                                                  
+
+  c:\Users\SrimathiMaran\Desktop\embedding\raw.py:6 in <module>                   
+
+                                                                                  
+
+     3 import json                                                                
+
+     4 import re                                                                  
+
+     5 import streamlit as st                                                     
+
+  ❱  6 from processor import chunk_data                                           
+
+     7                                                                            
+
+     8 # Create folder if it doesn't exist                                        
+
+     9 if not os.path.exists("data/raw"):                                         
+
+                                                                                  
+
+  c:\Users\SrimathiMaran\Desktop\embedding\processor.py:15 in <module>            
+
+                                                                                  
+
+     12 model = SentenceTransformer('all-MiniLM-L6-v2')                           
+
+     13 qdrant_client = QdrantClient(url=os.getenv("QDRANT_URL"), api_key=os.getenv("Q
+     14                                                                           
+
+  ❱  15 if not qdrant_client.collection_exists("logs_collection"):                
+
+     16 │   qdrant_client.create_collection(                                      
+
+     17 │   │   collection_name="logs_collection",                                
+
+     18 │   │   vectors_config=VectorParams(size=384, distance=Distance.COSINE)   
+
+                                                                                  
+
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\qdr
+  ant_client\qdrant_client.py:1603 in collection_exists                           
+
+                                                                                  
+
+    1600 │   │   """                                                              
+
+    1601 │   │   assert len(kwargs) == 0, f"Unknown arguments: {list(kwargs.keys())}"
+    1602 │   │                                                                    
+
+  ❱ 1603 │   │   return self._client.collection_exists(collection_name=collection_name
+    1604 │                                                                        
+
+    1605 │   def update_collection(                                               
+
+    1606 │   │   self,                                                            
+
+                                                                                  
+
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\qdr
+  ant_client\qdrant_remote.py:1897 in collection_exists                           
+
+                                                                                  
+
+    1894 │   │   │   │   timeout=self._timeout,                                   
+
+    1895 │   │   │   ).result.exists                                              
+
+    1896 │   │                                                                    
+
+  ❱ 1897 │   │   result: models.CollectionExistence | None = self.http.collections_api
+    1898 │   │   │   collection_name=collection_name                              
+
+    1899 │   │   ).result                                                         
+
+    1900 │   │   assert result is not None, "Collection exists returned None"     
+
+                                                                                  
+
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\qdr
+  ant_client\http\api\collections_api.py:438 in collection_exists                 
+
+                                                                                  
+
+    435 │   │   """                                                               
+
+    436 │   │   Returns \"true\" if the given collection name exists, and \"false\" ot
+    437 │   │   """                                                               
+
+  ❱ 438 │   │   return self._build_for_collection_exists(                         
+
+    439 │   │   │   collection_name=collection_name,                              
+
+    440 │   │   )                                                                 
+
+    441                                                                           
+
+                                                                                  
+
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\qdr
+  ant_client\http\api\collections_api.py:67 in _build_for_collection_exists       
+
+                                                                                  
+
+     64 │   │   }                                                                 
+
+     65 │   │                                                                     
+
+     66 │   │   headers = {}                                                      
+
+  ❱  67 │   │   return self.api_client.request(                                   
+
+     68 │   │   │   type_=m.InlineResponse2008,                                   
+
+     69 │   │   │   method="GET",                                                 
+
+     70 │   │   │   url="/collections/{collection_name}/exists",                  
+
+                                                                                  
+
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\qdr
+  ant_client\http\api_client.py:95 in request                                     
+
+                                                                                  
+
+     92 │   │   if "params" in kwargs and "timeout" in kwargs["params"]:          
+
+     93 │   │   │   kwargs["timeout"] = int(kwargs["params"]["timeout"])          
+
+     94 │   │   request = self._client.build_request(method, url, **kwargs)       
+
+  ❱  95 │   │   return self.send(request, type_)                                  
+
+     96 │                                                                         
+
+     97 │   @overload                                                             
+
+     98 │   def request_sync(self, *, type_: Type[T], **kwargs: Any) -> T:        
+
+                                                                                  
+
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\qdr
+  ant_client\http\api_client.py:112 in send                                       
+
+                                                                                  
+
+    109 │   │   return get_event_loop().run_until_complete(self.request(type_=type_, *
+    110 │                                                                         
+
+    111 │   def send(self, request: Request, type_: Type[T]) -> T:                
+
+  ❱ 112 │   │   response = self.middleware(request, self.send_inner)              
+
+    113 │   │                                                                     
+
+    114 │   │   if response.status_code == 429:                                   
+
+    115 │   │   │   retry_after_s = response.headers.get("Retry-After", None)     
+
+                                                                                  
+
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\qdr
+  ant_client\http\api_client.py:149 in new_middleware                             
+
+                                                                                  
+
+    146 │   │   │   def inner_send(request: Request) -> Response:                 
+
+    147 │   │   │   │   return current_middleware(request, call_next)             
+
+    148 │   │   │                                                                 
+
+  ❱ 149 │   │   │   return middleware(request, inner_send)                        
+
+    150 │   │                                                                     
+
+    151 │   │   self.middleware = new_middleware                                  
+
+    152                                                                           
+
+                                                                                  
+
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\qdr
+  ant_client\context_headers.py:39 in rest_headers_middleware                     
+
+                                                                                  
+
+    36 def rest_headers_middleware(request: Request, call_next: Callable[[Request], Re
+    37 │   for key, value in get_context_headers().items():                       
+
+    38 │   │   request.headers[key] = value                                       
+
+  ❱ 39 │   return call_next(request)                                              
+
+    40                                                                            
+
+    41                                                                            
+
+    42 async def async_rest_headers_middleware(                                   
+
+                                                                                  
+
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\qdr
+  ant_client\http\api_client.py:147 in inner_send                                 
+
+                                                                                  
+
+    144 │   │                                                                     
+
+    145 │   │   def new_middleware(request: Request, call_next: Send) -> Response:
+
+    146 │   │   │   def inner_send(request: Request) -> Response:                 
+
+  ❱ 147 │   │   │   │   return current_middleware(request, call_next)             
+
+    148 │   │   │                                                                 
+
+    149 │   │   │   return middleware(request, inner_send)                        
+
+    150                                                                           
+
+                                                                                  
+
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\qdr
+  ant_client\http\api_client.py:250 in __call__                                   
+
+                                                                                  
+
+    247                                                                           
+
+    248 class BaseMiddleware:                                                     
+
+    249 │   def __call__(self, request: Request, call_next: Send) -> Response:    
+
+  ❱ 250 │   │   return call_next(request)                                         
+
+    251                                                                           
+
+    252                                                                           
+
+    253 @lru_cache(maxsize=None)                                                  
+
+                                                                                  
+
+  C:\Users\SrimathiMaran\AppData\Local\Programs\Python\Python312\Lib\site-packages\qdr
+  ant_client\http\api_client.py:136 in send_inner                                 
+
+                                                                                  
+
+    133 │   │   try:                                                              
+
+    134 │   │   │   response = self._client.send(request)                         
+
+    135 │   │   except Exception as e:                                            
+
+  ❱ 136 │   │   │   raise ResponseHandlingException(e)                            
+
+    137 │   │   return response                                                   
+
+    138 │                                                                         
+
+    139 │   def close(self) -> None:                                              
+
+────────────────────────────────────────────────────────────────────────────────────────
+ResponseHandlingException: [Errno 11001] getaddrinfo failed

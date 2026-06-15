@@ -1,0 +1,7 @@
+2026-06-14 10:15:23.453 ERROR 1234 --- [nio-8080-exec-1] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed; nested exception is java.lang.NullPointerException: Cannot invoke "com.company.billing.PaymentProcessor.process(com.company.billing.Transaction)" because "this.paymentProcessor" is null] with root cause
+
+java.lang.NullPointerException: Cannot invoke "com.company.billing.PaymentProcessor.process(com.company.billing.Transaction)" because "this.paymentProcessor" is null
+    at com.company.billing.CheckoutService.submitOrder(CheckoutService.java:45)
+    at com.company.billing.CheckoutController.checkout(CheckoutController.java:28)
+    at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+    at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)

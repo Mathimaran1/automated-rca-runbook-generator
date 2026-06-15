@@ -1,0 +1,17 @@
+### What the Error Is
+The API Gateway service experienced an upstream service request timeout, resulting in a failure to retrieve user profiles.
+
+### Why it Happened
+The root cause of the incident was a bottleneck in the user-service, leading to a timeout in the upstream service request. The user-service was not scaled to handle the incoming requests, causing a delay in processing user requests.
+
+### How to Solve It
+1. **Check user-service logs**: Run `kubectl logs -f user-service` to verify if the user-service is experiencing any issues.
+2. **Verify user-service scaling**: Run `kubectl get deployments -n <namespace> -l app=user-service` to check if the user-service is scaled correctly.
+3. **Check API Gateway service logs**: Run `kubectl logs -f api-gateway` to verify if the API Gateway service is experiencing any issues.
+4. **Increase timeout value**: Run `kubectl set env deployment/api-gateway API_GATEWAY_TIMEOUT=30000` to increase the timeout value for the upstream service request.
+5. **Scale user-service**: Run `kubectl scale deployment user-service --replicas=5` to increase the number of replicas for the user-service.
+
+### How to Prevent It
+1. **Implement monitoring and alerting**: Set up monitoring and alerting for upstream service request timeouts in the API Gateway service.
+2. **Regularly review user-service performance**: Conduct regular reviews of the user-service's performance and capacity to identify areas for improvement.
+3. **Implement a permanent fix**: Implement a permanent fix to increase the user-service's capacity and prevent future bottlenecks.

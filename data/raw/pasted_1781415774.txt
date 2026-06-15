@@ -1,0 +1,2 @@
+Qdrant Search Error: Unexpected Response: 404 (Not Found) Raw response content: b'{"status":{"error":"Not found: Collection runbooks_collection doesn't exist!"},"time":0.000012989}'
+

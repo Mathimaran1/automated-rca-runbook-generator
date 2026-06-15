@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/app/main.py", line 45, in process_event
+    user_data = fetch_user_profile(user_id)
+  File "/app/services/user_service.py", line 112, in fetch_user_profile
+    s3_client.download_file('user-avatars', f"{user_id}.png", '/tmp/avatar.png')
+  File "/usr/local/lib/python3.9/site-packages/boto3/s3/inject.py", line 172, in download_file
+    return transfer.download_file(
+  File "/usr/local/lib/python3.9/site-packages/boto3/s3/transfer.py", line 307, in download_file
+    future.result()
+  File "/usr/local/lib/python3.9/site-packages/s3transfer/futures.py", line 106, in result
+    return self._coordinator.result()
+  File "/usr/local/lib/python3.9/site-packages/s3transfer/futures.py", line 265, in result
+    raise self._exception
+  File "/usr/local/lib/python3.9/site-packages/s3transfer/tasks.py", line 116, in __call__
+    return self._execute_main(kwargs)
+  File "/usr/local/lib/python3.9/site-packages/s3transfer/tasks.py", line 139, in _execute_main
+    return_value = self._main(**kwargs)
+  File "/usr/local/lib/python3.9/site-packages/s3transfer/download.py", line 581, in _main
+    client.get_object(
+  File "/usr/local/lib/python3.9/site-packages/botocore/client.py", line 357, in _api_call
+    return self._make_api_call(operation_name, kwargs)
+  File "/usr/local/lib/python3.9/site-packages/botocore/client.py", line 676, in _make_api_call
+    raise error_class(parsed_response, operation_name)
+botocore.exceptions.ClientError: An error occurred (AccessDenied) when calling the GetObject operation: Access Denied

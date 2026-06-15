@@ -1,0 +1,20 @@
+/* Clean up the main container padding */
+.block-container {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+}
+
+/* Make headers sleeker */
+h1, h2, h3 {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600 !important;
+    color: #1E293B;
+}
+
+/* Style the analyze button to be full width and punchy */
+div[data-testid="stButton"] button {
+    width: 100%;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}

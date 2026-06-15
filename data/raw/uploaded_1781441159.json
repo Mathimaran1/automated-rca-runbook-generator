@@ -1,0 +1,19 @@
+{
+  "timestamp": "2023-11-20T14:45:00Z",
+  "level": "FATAL",
+  "service": "payment-processor",
+  "error_type": "ConnectionPoolExhaustedException",
+  "message": "Unable to acquire JDBC Connection",
+  "details": "Timeout waiting for idle object in pool.",
+  "db_url": "jdbc:postgresql://db.internal:5432/payments",
+  "active_connections": 100,
+  "idle_connections": 0,
+  "stack_trace": [
+    "org.hibernate.exception.JDBCConnectionException: Unable to acquire JDBC Connection",
+    "at org.hibernate.exception.internal.SQLStateConversionDelegate.convert(SQLStateConversionDelegate.java:112)",
+    "at org.hibernate.engine.jdbc.connections.internal.DatasourceConnectionProviderImpl.getConnection(DatasourceConnectionProviderImpl.java:122)",
+    "at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:162)",
+    "at com.zaxxer.hikari.pool.HikariPool.getConnection(HikariPool.java:147)",
+    "at com.zaxxer.hikari.HikariDataSource.getConnection(HikariDataSource.java:100)"
+  ]
+}

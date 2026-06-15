@@ -1,0 +1,12 @@
+2023-11-20 14:05:32 ERROR [PaymentProcessor] - Redis Connection Failure
+redis.clients.jedis.exceptions.JedisConnectionException: Could not get a resource from the pool
+	at redis.clients.util.Pool.getResource(Pool.java:53)
+	at redis.clients.jedis.JedisPool.getResource(JedisPool.java:226)
+	at com.myapp.payments.CacheService.checkRateLimit(CacheService.java:88)
+	at com.myapp.payments.PaymentProcessor.processTransaction(PaymentProcessor.java:120)
+	at com.myapp.api.PaymentController.handlePayment(PaymentController.java:45)
+Caused by: java.util.NoSuchElementException: Timeout waiting for idle object
+	at org.apache.commons.pool2.impl.GenericObjectPool.borrowObject(GenericObjectPool.java:449)
+	at org.apache.commons.pool2.impl.GenericObjectPool.borrowObject(GenericObjectPool.java:363)
+	at redis.clients.util.Pool.getResource(Pool.java:50)
+	... 4 more

@@ -1,0 +1,14 @@
+2023-11-05 08:30:12 [ERROR] api_gateway: Request to upstream service failed
+{
+  "timestamp": "2023-11-05T08:30:12Z",
+  "level": "error",
+  "service": "api_gateway",
+  "endpoint": "/v1/users/profile",
+  "method": "GET",
+  "error_type": "UpstreamTimeout",
+  "message": "upstream request timeout",
+  "details": "Connection to user-service timed out after 5000ms",
+  "upstream_url": "http://user-service.internal:8080/profile",
+  "trace_id": "78b4a92c10f82e",
+  "stack": "TimeoutError: Request timed out\n    at ClientRequest.<anonymous> (/app/node_modules/axios/lib/adapters/http.js:283:16)\n    at Object.onceWrapper (events.js:421:28)\n    at ClientRequest.emit (events.js:315:20)\n    at TLSSocket.emitRequestTimeout (_http_client.js:784:9)\n    at Object.onceWrapper (events.js:421:28)\n    at TLSSocket.emit (events.js:327:22)"
+}
