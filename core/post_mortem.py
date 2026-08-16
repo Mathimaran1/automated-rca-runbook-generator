@@ -74,8 +74,8 @@ def generate_post_mortem(chunk_text, five_whys_analysis, issue_signature, observ
 
             Rules:
             - Use simple English and avoid overly dense technical jargon.
-            - Focus heavily on concrete infrastructure, system, and database commands (e.g. `psql`, `kubectl`, `aws`, `systemctl`) rather than writing verbose application source code.
-            - Keep explanations extremely concise. Give the exact commands needed to diagnose or mitigate the error immediately.
+            - Provide concrete and highly specific solutions tailored to the exact error. If it is an infrastructure issue, provide the exact CLI commands (e.g., `kubectl`, `systemctl`). If it is an application, code, or configuration issue, provide the exact file paths and code snippets to fix it. Do NOT blindly hallucinate infrastructure commands for application errors.
+            - Keep explanations extremely concise. Give the exact commands or code needed to diagnose or mitigate the error immediately.
             - Ensure all code or CLI commands are properly enclosed in markdown code blocks (e.g. ```sql or ```bash) and that numbered lists are perfectly aligned. Do NOT break markdown formatting.
             - IF the error is a `ModuleNotFoundError` for a local application file (like 'chunking', 'database', 'processor'), the solution is to fix the Python `import` statement to use the correct relative path (e.g. `from core.chunking import...`), NOT to run `pip install`.
 

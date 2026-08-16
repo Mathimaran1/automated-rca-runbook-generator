@@ -1,4 +1,59 @@
-.env
-.venv/
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment Variables & Secrets
+.env
+.env.local
+.env.*.local
+
+# IDE & Editor Settings
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS Generated Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Application Runtime Data & Local Databases
+data/database.sqlite
+data/qdrant_db/*
+!data/qdrant_db/.gitkeep
+data/raw/*
+!data/raw/.gitkeep
+data/runbooks/*
+!data/runbooks/.gitkeep
+
+# Temporary / Scratch Files
+*.pdf
+*.tmp
+*.log
+!samples/*.log

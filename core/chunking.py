@@ -28,13 +28,13 @@ def chunk_log(text):
         if clean_line == "": 
             continue
             
-        if re.match(r'^\[\d{4}-\d{2}-\d{2}', clean_line):
+        if re.match(r'^\[?\d{4}[-/]\d{2}[-/]\d{2}', clean_line):
             if current != "": 
                 chunks.append(current)
             current = clean_line
         else:
             if current != "": 
-                current = current + " " + clean_line
+                current = current + "\n" + clean_line
             else: 
                 current = clean_line
                 
@@ -45,17 +45,17 @@ def chunk_log(text):
 
 def chunk_txt(text):
     final_chunks = []
-    paragraphs = text.split("\n\n")
-    for para in paragraphs:
-        clean_para = para.strip().replace("\n", " ")
-        if clean_para != "":
-            final_chunks.append(clean_para)
+    clean_text = text.strip()
+    if clean_text != "":
+        final_chunks.append(clean_text)
     return final_chunks
 
 def chunk_data(text_content, original_filename, chat_id=None):
     from core.processor import process_chat_paste
     
-    if original_filename.endswith('.json'):
+    if original_filename.startswith('pasted_'):
+        chunks = chunk_txt(text_content)
+    elif original_filename.endswith('.json'):
         chunks = chunk_json(text_content)
     elif original_filename.endswith('.log'):
         chunks = chunk_log(text_content)

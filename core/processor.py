@@ -8,7 +8,7 @@ from qdrant_client.models import PointStruct, VectorParams, Distance
 # --- Initialization ---
 model = SentenceTransformer('all-MiniLM-L6-v2')
 import streamlit as st
-
+   
 @st.cache_resource
 def get_qdrant_client():
     return QdrantClient(path="data/qdrant_db")

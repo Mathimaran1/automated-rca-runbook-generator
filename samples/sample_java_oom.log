@@ -1,0 +1,11 @@
+Exception in thread "main" java.lang.OutOfMemoryError: Java heap space
+	at java.base/java.util.Arrays.copyOf(Arrays.java:3537)
+	at java.base/java.lang.AbstractStringBuilder.ensureCapacityInternal(AbstractStringBuilder.java:228)
+	at java.base/java.lang.AbstractStringBuilder.append(AbstractStringBuilder.java:582)
+	at java.base/java.lang.StringBuilder.append(StringBuilder.java:222)
+	at com.myapp.reporting.ReportGenerator.loadData(ReportGenerator.java:145)
+	at com.myapp.reporting.ReportGenerator.generateMonthlyReport(ReportGenerator.java:55)
+	at com.myapp.jobs.MonthlyReportJob.execute(MonthlyReportJob.java:30)
+	at org.quartz.core.JobRunShell.run(JobRunShell.java:202)
+	at org.quartz.simpl.SimpleThreadPool$WorkerThread.run(SimpleThreadPool.java:573)
+2023-11-15 02:00:15,345 ERROR [MonthlyReportJob] - Failed to generate report due to memory exhaustion. Ensure heap size is adequate for processing 5M+ rows.

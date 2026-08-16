@@ -13,7 +13,8 @@ else:
 MODEL = "llama-3.1-8b-instant"
 
 def _call_llm(system_prompt, user_content):
-    if not client: return None
+    if not client:
+         return None
     try:
         completion = client.chat.completions.create(
             model=MODEL,

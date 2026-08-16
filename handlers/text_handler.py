@@ -1,7 +1,7 @@
 import os
 import streamlit as st
 from core.raw import save_data
-from core import processor
+from core.processor import qdrant_client
 from ui.ui_components import build_incident_card_html
 from qdrant_client.http import models
 
@@ -30,7 +30,7 @@ def fetch_incident_details_from_db(runbook_id):
     ])
     
     try:
-        points = processor.qdrant_client.scroll(
+        points = qdrant_client.scroll(
             collection_name="runbooks_collection", 
             scroll_filter=q_filter, 
             limit=1
@@ -83,9 +83,10 @@ def handle_text_analysis(pasted_log, chat_id):
     # Step 2: Show the user what they typed
     add_user_message_to_chat(pasted_log)
     
-    # Step 3: Run the AI Processor
-    with st.spinner("Generating 5-Whys Root Cause Analysis (this may take 15s)..."):
-        res = processor.process_chat_paste(pasted_log, chat_id)
+    # Step 3: Run the AI Processor / Chunker
+    from core.chunking import chunk_data
+    with st.spinner("Generating embeddings and analyzing (this may take a bit)..."):
+        num_chunks, runbook_results = chunk_data(pasted_log, saved_name, chat_id)
         
     # Clean up the temporary file immediately
     try:
@@ -94,22 +95,23 @@ def handle_text_analysis(pasted_log, chat_id):
         pass
         
     # If the AI failed or returned nothing
-    if not res or not res[0]:
-        st.session_state.messages.append({"role": "assistant", "content": "I could not process the error."})
+    if not runbook_results:
+        st.session_state.messages.append({"role": "assistant", "content": "I could not process the error or no incidents were generated."})
         return
         
-    # Step 4: Unpack the results
-    runbook_id = res[0]
-    runbook_text = res[1] if len(res) > 2 else None
-    is_new = res[2] if len(res) > 2 else False
+    # Step 4: Extract unique runbooks
+    unique_runbooks = {}
+    for r_id, rb_text, is_new in runbook_results:
+        if r_id not in unique_runbooks:
+            unique_runbooks[r_id] = (rb_text, is_new)
+            
+    # Step 5: Fetch details from the database
+    from handlers.upload_handler import fetch_and_format_cards, build_final_message
+    cards_html, first_payload = fetch_and_format_cards(unique_runbooks)
     
-    # Step 5: Fetch the details from the database
-    payload = fetch_incident_details_from_db(runbook_id)
-    
-    if not payload:
-        st.session_state.messages.append({"role": "assistant", "content": "I processed the error, but couldn't fetch the incident details from the database."})
-        return
-        
-    # Step 6: Build the final message and show it
-    final_message = build_assistant_reply(payload, is_new, runbook_text, runbook_id)
-    st.session_state.messages.append({"role": "assistant", "content": final_message})
+    # Step 6: Build the final message and display it
+    if cards_html:
+        msg = build_final_message(num_chunks, cards_html, unique_runbooks, first_payload)
+        st.session_state.messages.append({"role": "assistant", "content": msg})
+    else:
+        st.error("⚠️ **Analysis failed!** I processed the log entries, but couldn't fetch the cards.")
